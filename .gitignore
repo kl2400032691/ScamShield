@@ -1,0 +1,43 @@
+# Environment / Secrets (never commit real secrets)
+.env
+.env.local
+.env.*.local
+*.pem
+*.key
+
+# Java / Spring Boot / Maven
+backend/target/
+backend/.mvn/wrapper/maven-wrapper.jar
+*.class
+*.jar
+*.war
+*.log
+
+# Python / ML service
+ml-service/.venv/
+ml-service/venv/
+ml-service/__pycache__/
+**/__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+ml-service/models/*.joblib
+ml-service/data/raw/*.zip
+
+# Node / React / Vite
+frontend/node_modules/
+frontend/dist/
+frontend/dist-ssr/
+*.tsbuildinfo
+
+# OS & IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Temporary uploads (app never stores uploaded images, kept as safeguard)
+tmp/
+uploads/
