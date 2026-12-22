@@ -1,0 +1,20 @@
+{
+  "model_version": "tfidf-lr-v1",
+  "trained_at": "2026-12-22T11:32:19.959903+00:00",
+  "dataset": "UCI SMS Spam Collection (deduplicated, English-only)",
+  "raw_rows": 5572,
+  "dedup_rows": 5158,
+  "train_rows": 4126,
+  "test_rows": 1032,
+  "real_test_metrics": {
+    "precision": 0.9084,
+    "recall": 0.9297,
+    "f1": 0.9189,
+    "accuracy": 0.9797,
+    "tn": 892,
+    "fp": 12,
+    "fn": 9,
+    "tp": 119,
+    "roc_auc": 0.9914
+  }
+}
