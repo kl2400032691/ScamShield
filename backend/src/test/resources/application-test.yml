@@ -1,0 +1,32 @@
+spring:
+  datasource:
+    url: jdbc:h2:mem:scamshield_test;MODE=PostgreSQL;DATABASE_TO_LOWER=TRUE;DEFAULT_NULL_ORDERING=HIGH;DB_CLOSE_DELAY=-1
+    username: sa
+    password: ""
+    driver-class-name: org.h2.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    properties:
+      hibernate:
+        dialect: org.hibernate.dialect.H2Dialect
+
+  flyway:
+    enabled: false
+
+scamshield:
+  jwt:
+    secret: test_only_jwt_secret_key_must_be_at_least_32_bytes_long
+    expiration-ms: 3600000
+  cors:
+    allowed-origins: http://localhost:5173
+  ml:
+    base-url: http://localhost:8000
+    timeout-ms: 2000
+  gemini:
+    api-key: ""
+    model: gemini-2.5-flash
+    timeout-ms: 2000
+  rate-limit:
+    scans-per-minute: 5
