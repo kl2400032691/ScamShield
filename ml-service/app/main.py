@@ -1,19 +1,21 @@
 """FastAPI application for ScamShield's stateless ML detection service.
 
 Endpoints (internal — called by Spring Boot):
-- GET  /health   -> service & model status
-- POST /analyze  -> hybrid scam scoring (ML + rules + static link analysis)
+- GET  /health         -> service & model status
+- POST /analyze        -> hybrid scam scoring (ML + rules + static link analysis)
+- POST /analyze-image  -> in-memory OCR; image bytes are never stored
 """
 
 from contextlib import asynccontextmanager
 import json
 from pathlib import Path
 
-from fastapi import FastAPI, HTTPException
+from fastapi import FastAPI, File, HTTPException, UploadFile
 import joblib
 
 from app.detector import analyze_message
-from app.schemas import AnalyzeRequest, AnalyzeResponse, HealthResponse
+from app.ocr import extract_screenshot
+from app.schemas import AnalyzeRequest, AnalyzeResponse, HealthResponse, OcrResponse
 
 SERVICE_ROOT = Path(__file__).resolve().parent.parent
 MODEL_PATH = SERVICE_ROOT / "models" / "spam_tfidf_lr.joblib"
@@ -78,3 +80,11 @@ def analyze(payload: AnalyzeRequest) -> AnalyzeResponse:
         model_version=model_state["version"],
         language=payload.language,
     )
+
+
+@app.post("/analyze-image", response_model=OcrResponse)
+async def analyze_image(file: UploadFile = File(...)) -> OcrResponse:
+    """Extract text from a screenshot. The image is not written to disk."""
+    content = await file.read()
+    result = extract_screenshot(content, file.content_type)
+    return OcrResponse(**result)

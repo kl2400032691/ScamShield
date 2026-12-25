@@ -33,4 +33,10 @@ public final class MlDtos {
             @JsonProperty("link_findings") List<MlLinkFinding> linkFindings,
             @JsonProperty("model_version") String modelVersion
     ) {}
+
+    public record MlOcrResponse(
+            @JsonProperty("extracted_text") String extractedText,
+            List<String> signals,
+            String warning
+    ) {}
 }

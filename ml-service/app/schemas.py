@@ -49,3 +49,9 @@ class HealthResponse(BaseModel):
     status: str
     modelLoaded: bool
     modelVersion: str
+
+
+class OcrResponse(BaseModel):
+    extracted_text: str
+    signals: list[str]
+    warning: str

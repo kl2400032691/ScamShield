@@ -168,6 +168,57 @@ RULES: list[ScamRule] = [
         reason="RBI never messages individuals asking them to move money.",
         scam_type="IMPERSONATION",
     ),
+    # --- Hindi cues (Devanagari). The English model never saw these phrases. ---
+    ScamRule(
+        category="KYC_THREAT",
+        pattern=re.compile(r"के\s*वाई\s*सी|केवाईसी|के\.?\s*वाई\.?\s*सी"),
+        weight=45,
+        reason="Banks do not ask customers to update KYC through random SMS links.",
+        scam_type="KYC_PHISHING",
+    ),
+    ScamRule(
+        category="OTP_PIN",
+        pattern=re.compile(r"(?:यूपीआई|यूपी\s*आई)\s*पिन|ओटीपी\s*(?:भेज|साझा|बता)"),
+        weight=55,
+        reason="Asks you to share or enter an OTP, PIN, CVV, or password.",
+        scam_type="OTP_PIN_SCAM",
+    ),
+    ScamRule(
+        category="URGENCY",
+        pattern=re.compile(r"तुरंत|अभी\s*करें|अंतिम\s*चेतावनी|आज\s*ही"),
+        weight=18,
+        reason="Creates strong urgency so you act before verifying.",
+        scam_type="NONE",
+    ),
+    ScamRule(
+        category="LOTTERY_REWARD",
+        pattern=re.compile(r"लॉटरी|इनाम\s*जीत|बधाई\s*हो"),
+        weight=40,
+        reason="Promises unexpected lottery winnings, prizes, or free high-value gifts.",
+        scam_type="LOTTERY_REWARD",
+    ),
+    # --- Telugu cues. ---
+    ScamRule(
+        category="KYC_THREAT",
+        pattern=re.compile(r"కేవైసీ|కే\s*వై\s*సీ"),
+        weight=45,
+        reason="Banks do not ask customers to update KYC through random SMS links.",
+        scam_type="KYC_PHISHING",
+    ),
+    ScamRule(
+        category="OTP_PIN",
+        pattern=re.compile(r"యూపీఐ\s*పిన్|ఓటీపీ"),
+        weight=55,
+        reason="Asks you to share or enter an OTP, PIN, CVV, or password.",
+        scam_type="OTP_PIN_SCAM",
+    ),
+    ScamRule(
+        category="URGENCY",
+        pattern=re.compile(r"అత్యవసరం|వెంటనే"),
+        weight=18,
+        reason="Creates strong urgency so you act before verifying.",
+        scam_type="NONE",
+    ),
 ]
 
 

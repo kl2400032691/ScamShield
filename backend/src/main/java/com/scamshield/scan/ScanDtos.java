@@ -1,5 +1,6 @@
 package com.scamshield.scan;
 
+import com.fasterxml.jackson.annotation.JsonInclude;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
 import java.time.Instant;
@@ -10,6 +11,9 @@ public final class ScanDtos {
 
     public static final String DISCLAIMER_TEXT =
             "This result is an automated estimate and may be wrong. Always verify directly with the official organization.";
+
+    public static final String SCREENSHOT_WARNING =
+            "A screenshot can never prove that a payment actually happened. Always check your bank/UPI app directly.";
 
     private ScanDtos() {}
 
@@ -45,10 +49,17 @@ public final class ScanDtos {
             int piiMaskedCount,
             String modelVersion,
             String disclaimer,
+            @JsonInclude(JsonInclude.Include.NON_NULL)
+            String screenshotWarning,
             Instant createdAt,
             boolean feedbackSubmitted
     ) {
         public static ScanResponse from(Scan scan, boolean feedbackSubmitted) {
+            String warning = scan.getInputType() == InputType.SCREENSHOT ? SCREENSHOT_WARNING : null;
+            return from(scan, feedbackSubmitted, warning);
+        }
+
+        public static ScanResponse from(Scan scan, boolean feedbackSubmitted, String screenshotWarning) {
             return new ScanResponse(
                     scan.getId(),
                     scan.getInputType().name(),
@@ -68,6 +79,7 @@ public final class ScanDtos {
                     scan.getPiiMaskedCount(),
                     scan.getModelVersion(),
                     DISCLAIMER_TEXT,
+                    screenshotWarning,
                     scan.getCreatedAt(),
                     feedbackSubmitted
             );

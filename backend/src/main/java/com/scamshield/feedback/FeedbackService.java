@@ -1,13 +1,17 @@
 package com.scamshield.feedback;
 
 import com.scamshield.common.ApiException;
+import com.scamshield.feedback.FeedbackDtos.AdminFeedbackItem;
+import com.scamshield.feedback.FeedbackDtos.AdminFeedbackList;
 import com.scamshield.feedback.FeedbackDtos.FeedbackRequest;
 import com.scamshield.feedback.FeedbackDtos.FeedbackResponse;
+import com.scamshield.feedback.FeedbackDtos.UpdateFeedbackRequest;
 import com.scamshield.scan.Scan;
 import com.scamshield.scan.ScanRepository;
 import com.scamshield.scan.Verdict;
 import com.scamshield.user.User;
 import com.scamshield.user.UserRepository;
+import java.util.List;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
 import org.springframework.stereotype.Service;

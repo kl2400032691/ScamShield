@@ -103,6 +103,16 @@ def _choose_scam_type(
     return "UNKNOWN_SCAM"
 
 
+def detect_language(text: str, hint: str | None) -> str:
+    """Prefer the script actually present in the message over the UI hint."""
+    if re.search(r"[\u0C00-\u0C7F]", text):
+        return "te"
+    if re.search(r"[\u0900-\u097F]", text):
+        return "hi"
+    normalized = (hint or "en").strip().lower()
+    return normalized if normalized in {"en", "hi", "te"} else "en"
+
+
 def analyze_message(
     text: str,
     model: Any,
@@ -199,7 +209,7 @@ def analyze_message(
         ml_score=round(ml_prob, 4),
         rule_score=rule_score,
         scam_type=scam_type,
-        detected_language=(language or "en").lower(),
+        detected_language=detect_language(clean_text, language),
         risky_phrases=risky_phrases,
         reasons=reasons,
         next_steps=next_steps,

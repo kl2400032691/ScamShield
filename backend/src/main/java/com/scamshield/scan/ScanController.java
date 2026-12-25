@@ -1,12 +1,15 @@
 package com.scamshield.scan;
 
+import com.scamshield.common.ApiException;
 import com.scamshield.scan.ScanDtos.CreateScanRequest;
 import com.scamshield.scan.ScanDtos.PageResponse;
 import com.scamshield.scan.ScanDtos.ScanResponse;
 import com.scamshield.security.UserPrincipal;
 import jakarta.validation.Valid;
+import java.io.IOException;
 import java.util.UUID;
 import org.springframework.http.HttpStatus;
+import org.springframework.http.MediaType;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.web.bind.annotation.DeleteMapping;
@@ -17,6 +20,7 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.multipart.MultipartFile;
 
 @RestController
 @RequestMapping("/api/v1/scans")
@@ -35,6 +39,30 @@ public class ScanController {
     ) {
         return ResponseEntity.status(HttpStatus.CREATED)
                 .body(scanService.createScan(principal.getId(), request));
+    }
+
+    @PostMapping(value = "/screenshot", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    public ResponseEntity<ScanResponse> createScreenshotScan(
+            @AuthenticationPrincipal UserPrincipal principal,
+            @RequestParam("file") MultipartFile file,
+            @RequestParam(value = "language", required = false) String language
+    ) {
+        if (file == null || file.isEmpty()) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Choose a screenshot to analyze.");
+        }
+        try {
+            return ResponseEntity.status(HttpStatus.CREATED).body(
+                    scanService.createScreenshotScan(
+                            principal.getId(),
+                            file.getBytes(),
+                            file.getOriginalFilename(),
+                            file.getContentType(),
+                            language
+                    )
+            );
+        } catch (IOException ex) {
+            throw new ApiException(HttpStatus.BAD_REQUEST, "Could not read the uploaded screenshot.");
+        }
     }
 
     @GetMapping
