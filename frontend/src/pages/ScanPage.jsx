@@ -28,6 +28,28 @@ export default function ScanPage() {
   const trimmedLen = message.trim().length;
   const canSubmit = trimmedLen >= 5 && trimmedLen <= 2000 && !submitting;
 
+  const handleScreenshot = async (e) => {
+    const input = e.target;
+    const file = input.files?.[0];
+    input.value = '';
+    if (!file) return;
+    if (file.size > 5 * 1024 * 1024) {
+      setError('Screenshot is larger than 5 MB.');
+      return;
+    }
+
+    setSubmitting(true);
+    setError('');
+    try {
+      const result = await api.scanScreenshot(file);
+      navigate(`/results/${result.id}`, { state: { scan: result } });
+    } catch (err) {
+      setError(err.message);
+    } finally {
+      setSubmitting(false);
+    }
+  };
+
   const handleAnalyze = async (e) => {
     e.preventDefault();
     if (!canSubmit) return;
@@ -76,6 +98,21 @@ export default function ScanPage() {
             placeholder="Paste the suspicious message here (5 to 2000 characters)..."
             className="input-field resize-y text-sm leading-relaxed"
           />
+        </div>
+
+        <div>
+          <label htmlFor="scan-screenshot" className="mb-2 block text-sm font-medium">
+            Or upload a screenshot (PNG, JPEG or WebP, up to 5 MB)
+          </label>
+          <input
+            id="scan-screenshot"
+            type="file"
+            accept="image/png,image/jpeg,image/webp"
+            onChange={handleScreenshot}
+            disabled={submitting}
+            className="block w-full text-sm"
+          />
+          {submitting && <p className="mt-2 text-xs text-slate-500">Analyzing...</p>}
         </div>
 
         {/* One-click sample chips for quick testing & interviews */}

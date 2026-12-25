@@ -26,6 +26,8 @@ services:
       SPRING_DATASOURCE_USERNAME: scamshield
       SPRING_DATASOURCE_PASSWORD: password
       ML_SERVICE_URL: http://ml-service:8000
+      JWT_SECRET: ${JWT_SECRET:-local_only_secret_change_before_deploying_123456}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
     ports:
       - "8080:8080"
     depends_on:

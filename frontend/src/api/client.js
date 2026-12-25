@@ -39,7 +39,8 @@ export function setUnauthorizedHandler(fn) {
 
 async function request(path, { method = 'GET', body, auth = true } = {}) {
   const headers = {};
-  if (body !== undefined) {
+  const isForm = body instanceof FormData;
+  if (body !== undefined && !isForm) {
     headers['Content-Type'] = 'application/json';
   }
   if (auth) {
@@ -54,7 +55,7 @@ async function request(path, { method = 'GET', body, auth = true } = {}) {
     response = await fetch(`${API_BASE_URL}${path}`, {
       method,
       headers,
-      body: body !== undefined ? JSON.stringify(body) : undefined,
+      body: isForm ? body : body !== undefined ? JSON.stringify(body) : undefined,
     });
   } catch {
     throw new ApiClientError(
@@ -91,6 +92,12 @@ export const api = {
 
   createScan: (message, language = 'en') =>
     request('/scans', { method: 'POST', body: { message, language } }),
+
+  scanScreenshot: (file) => {
+    const form = new FormData();
+    form.append('file', file);
+    return request('/scans/screenshot', { method: 'POST', body: form });
+  },
 
   listScans: ({ page = 0, size = 10, verdict = '' } = {}) => {
     const params = new URLSearchParams({ page: String(page), size: String(size) });

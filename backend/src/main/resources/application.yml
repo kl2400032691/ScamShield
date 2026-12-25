@@ -10,6 +10,11 @@ spring:
     username: ${POSTGRES_USER:scamshield}
     password: ${POSTGRES_PASSWORD:change_me_local_pg_password}
 
+  servlet:
+    multipart:
+      max-file-size: 5MB
+      max-request-size: 6MB
+
   jpa:
     open-in-view: false
     hibernate:

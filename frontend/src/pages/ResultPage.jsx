@@ -76,6 +76,11 @@ export default function ResultPage() {
 
   return (
     <div className="mx-auto max-w-4xl space-y-6">
+      {scan.screenshotWarning && (
+        <p className="rounded-xl border border-amber-300 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:bg-amber-950/40 dark:text-amber-200">
+          {scan.screenshotWarning}
+        </p>
+      )}
       <div className="flex flex-wrap items-center justify-between gap-3">
         <Link
           to="/history"
